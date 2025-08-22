@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Renta de artículos del hogar</title>
+    <!--
+      Main stylesheet.  The minimalist layout is achieved with a limited colour
+      palette and generous spacing.  A separate CSS file allows for easy
+      refinement without touching the HTML structure.
+    -->
+    <link rel="stylesheet" href="style.css" />
+    <!--
+      The JavaScript file handles language switching and form submission
+      feedback.  It is loaded with the defer attribute so that the DOM is
+      available by the time the script executes.
+    -->
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="container header-inner">
+        <div class="logo">Rentals MX</div>
+        <nav>
+          <ul>
+            <li><a href="#home" data-key="navHome">Inicio</a></li>
+            <li><a href="#categories" data-key="navProducts">Productos</a></li>
+            <li><a href="#reservation" data-key="navReservation">Reservar</a></li>
+            <li><a href="#contact" data-key="navContact">Contacto</a></li>
+          </ul>
+        </nav>
+        <div class="lang-toggle">
+          <button id="esBtn" class="lang active">ES</button>
+          <button id="enBtn" class="lang">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero section with abstract background image and headline -->
+      <section id="home" class="hero">
+        <img src="hero_gen.png" alt="" class="hero-bg" />
+        <div class="hero-content">
+          <h1 data-key="heroTitle">Renta artículos del hogar y kits de cocina</h1>
+          <p data-key="heroSubtitle">
+            Soluciones temporales para tu hogar en México
+          </p>
+          <a href="#reservation" class="btn-primary" data-key="heroButton"
+            >Reserva ahora</a
+          >
+        </div>
+      </section>
+
+      <!-- Products / Categories section -->
+      <section id="categories" class="categories">
+        <div class="container">
+          <h2 data-key="categoriesTitle">Nuestros productos</h2>
+          <div class="category-cards">
+            <div class="card">
+              <img
+                src="furniture_icons.png"
+                alt="Artículos del hogar"
+              />
+              <h3 data-key="categoryHome">Artículos del hogar</h3>
+              <p data-key="categoryHomeDesc">
+                Sillas, mesas, sofás y más para un hogar cómodo.
+              </p>
+              <a href="#reservation" class="btn-secondary" data-key="categoryButton"
+                >Reservar</a
+              >
+            </div>
+            <div class="card">
+              <img
+                src="kitchen_utensils.png"
+                alt="Kits de cocina"
+              />
+              <h3 data-key="categoryKitchen">Kits de cocina</h3>
+              <p data-key="categoryKitchenDesc">
+                Utensilios y herramientas para preparar tus comidas.
+              </p>
+              <a href="#reservation" class="btn-secondary" data-key="categoryButton"
+                >Reservar</a
+              >
+            </div>
+            <div class="card">
+              <img
+                src="kitchen_appliances.png"
+                alt="Electrodomésticos"
+              />
+              <h3 data-key="categoryAppliances">Electrodomésticos</h3>
+              <p data-key="categoryAppliancesDesc">
+                Refrigeradores, microondas, estufas y más.
+              </p>
+              <a href="#reservation" class="btn-secondary" data-key="categoryButton"
+                >Reservar</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reservation form section -->
+      <section id="reservation" class="reservation">
+        <div class="container">
+          <h2 data-key="reservationTitle">Formulario de reservación</h2>
+          <form id="reservationForm">
+            <div class="form-group">
+              <label for="name" data-key="formNameLabel">Nombre</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="email" data-key="formEmailLabel"
+                >Correo electrónico</label
+              >
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="phone" data-key="formPhoneLabel">Teléfono</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="item" data-key="formItemLabel">Artículo</label>
+              <select id="item" name="item" required>
+                <option value="" disabled selected data-key="formItemPlaceholder">
+                  Selecciona
+                </option>
+                <option value="home" data-key="formItemHome">
+                  Artículos del hogar
+                </option>
+                <option value="kitchen" data-key="formItemKitchen">
+                  Kits de cocina
+                </option>
+                <option value="appliances" data-key="formItemAppliances">
+                  Electrodomésticos
+                </option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="startDate" data-key="formStartDateLabel"
+                >Fecha de inicio</label
+              >
+              <input
+                type="date"
+                id="startDate"
+                name="startDate"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="endDate" data-key="formEndDateLabel">Fecha de fin</label>
+              <input
+                type="date"
+                id="endDate"
+                name="endDate"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="comments" data-key="formCommentsLabel"
+                >Comentarios</label
+              >
+              <textarea id="comments" name="comments" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn-primary" data-key="formSubmit">
+              Enviar reserva
+            </button>
+            <div
+              class="success-message"
+              id="reservationSuccess"
+              data-key="formSuccess"
+              style="display: none"
+            >
+              ¡Gracias! Tu reserva ha sido enviada.
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Contact section -->
+      <section id="contact" class="contact">
+        <div class="container">
+          <h2 data-key="contactTitle">Contacto</h2>
+          <p>
+            <strong data-key="contactPhoneLabel">Teléfono:</strong>
+            <a href="tel:+521234567890">+52 1 234 567 890</a>
+          </p>
+          <p>
+            <strong data-key="contactEmailLabel">Correo:</strong>
+            <a href="mailto:info@rentamx.com">info@rentamx.com</a>
+          </p>
+          <p data-key="contactAddress">Xico, México</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>
+          &copy; <span id="currentYear"></span> Rentals MX
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
